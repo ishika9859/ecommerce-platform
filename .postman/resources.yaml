@@ -1,0 +1,14 @@
+# Use this workspace to collaborate
+workspace:
+  id: 419fdd1d-e53d-447b-8520-c0d7e9415a41
+
+# Each entry here maps a local resource to one or more corresponding objects in Postman Cloud
+cloudResources:
+  collections:
+    ../postman/collections/Spring Boot Ecommerce: 57809419-800f4cc6-a885-466e-9a5c-587c3a54efc2
+
+# All resources in the `postman/` folder are automatically registered in Local View.
+# Point to additional files outside the `postman/` folder to register them individually. Example:
+#localResources:
+#  collections:
+#    - ../tests/E2E Test Collection/
