@@ -1,0 +1,13 @@
+$kind: http-request
+url: http://localhost:8080/api/admin/categories
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"categoryId\":\"001\",\r
+
+    \    \"categoryName\":\"Travel\"\r
+
+    }"
+order: 2000
