@@ -9,4 +9,6 @@ public interface CategoryService {
     void createcategory(Category category);
 
     String deleteCategory(Long categoryId);
+
+    Category updateCategory(Category category, Long categoryId);
 }

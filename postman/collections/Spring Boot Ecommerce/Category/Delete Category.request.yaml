@@ -1,7 +1,11 @@
 $kind: http-request
-url: http://localhost:8080/api/admin/categories/2
+url: http://localhost:8080/api/admin/categories/:categoryId
 method: DELETE
+pathVariables:
+  - key: categoryId
+    value: "1"
+    description: ""
 body:
   type: json
   content: ""
-order: 3000
+order: 4000
