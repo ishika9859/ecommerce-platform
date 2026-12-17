@@ -1,0 +1,7 @@
+$kind: http-request
+url: http://localhost:8080/api/admin/categories/2
+method: DELETE
+body:
+  type: json
+  content: ""
+order: 3000
