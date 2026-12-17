@@ -1,0 +1,15 @@
+$kind: http-request
+url: http://localhost:8080/api/admin/categories/:categoryId
+method: PUT
+pathVariables:
+  - key: categoryId
+    value: "2"
+    description: ""
+body:
+  type: json
+  content: "{\r
+
+    \    \"categoryName\":\"wedding is updated\"\r
+
+    }\r\n"
+order: 2674
