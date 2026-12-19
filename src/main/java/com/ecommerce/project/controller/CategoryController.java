@@ -24,7 +24,7 @@ public class CategoryController {
 //    }
 
 //    @GetMapping("/api/public/categories")
-      @GetMapping("/public/categories")   //request mapping already set a url paatern that it starts wiht /api
+      @GetMapping("/public/categories")   //request mapping already set a url pattern that it starts wiht /api
 //    @RequestMapping(value =" /public/categories", method = RequestMethod.GET) // another way of @Getmapping
 
     public ResponseEntity<List<Category>> getAllCategories(){

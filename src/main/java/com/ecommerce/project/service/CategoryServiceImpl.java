@@ -15,7 +15,7 @@ import java.util.Optional;
 @Service
 public class CategoryServiceImpl implements CategoryService{
 //    private List<Category> categories = new ArrayList<>();
-    private Long nextId = 1L;       //used wrapper ->Long becoz when jackson converts json to object from request body ,
+//    private Long nextId = 1L;       //used wrapper ->Long becoz when jackson converts json to object from request body ,
                                     //it temporarily assign categoryId to null , but primitive long/int cannot hold null only wrapper can hold it
     @Autowired
     private CategoryRepository categoryRepository;
