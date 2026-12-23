@@ -1,14 +1,12 @@
 package com.ecommerce.project.service;
 
+import com.ecommerce.project.exceptions.APIException;
+import com.ecommerce.project.exceptions.ResourceNotFoundException;
 import com.ecommerce.project.model.Category;
 import com.ecommerce.project.repositories.CategoryRepository;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.HttpStatus;
-import org.springframework.http.HttpStatusCode;
 import org.springframework.stereotype.Service;
-import org.springframework.web.server.ResponseStatusException;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
@@ -22,11 +20,15 @@ public class CategoryServiceImpl implements CategoryService{
 
     @Override
     public List<Category> getAllCategories() {
+        if(categoryRepository.findAll().isEmpty())
+            throw new APIException("There is no category created till now !!");
         return categoryRepository.findAll();
     }
 
     @Override
     public void createcategory(Category category) {
+        if(categoryRepository.existsByCategoryName(category.getCategoryName() ) )
+                throw new APIException("Category with categoryName: " +category.getCategoryName()+" already exists!!!");
         categoryRepository.save(category);
     }
 
@@ -43,7 +45,8 @@ public class CategoryServiceImpl implements CategoryService{
 
 
         Category existingCategory = categoryRepository.findById(categoryId)
-                .orElseThrow(()-> new ResponseStatusException(HttpStatus.NOT_FOUND , "Category not found"));
+//                .orElseThrow(()-> new ResponseStatusException(HttpStatus.NOT_FOUND , "Category not found"));
+                    .orElseThrow(()-> new ResourceNotFoundException("Category" , "categoryId" , categoryId));//customException
         categoryRepository.delete(existingCategory);
         return "Category with categoryId: " + categoryId +" deleted successfully !!";
 
@@ -66,9 +69,13 @@ public class CategoryServiceImpl implements CategoryService{
 //            throw new ResponseStatusException(HttpStatus.NOT_FOUND , "Category not found");
 //        }
 
+        if(categoryRepository.existsByCategoryName(category.getCategoryName() ) )
+            throw new APIException("Category with categoryName: " +category.getCategoryName()+" already exists!!!");
+
         Optional<Category> optionalCategory= categoryRepository.findById(categoryId);
         Category existingCategory = optionalCategory
-                .orElseThrow(()-> new ResponseStatusException(HttpStatus.NOT_FOUND , "Category not found"));
+//                .orElseThrow(()-> new ResponseStatusException(HttpStatus.NOT_FOUND , "Category not found"));
+                .orElseThrow(()-> new ResourceNotFoundException("Category" , "categoryId" , categoryId));
         category.setCategoryId(existingCategory.getCategoryId());
         Category updatedCategory = categoryRepository.save(category);
         return updatedCategory;

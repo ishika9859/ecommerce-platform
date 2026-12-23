@@ -3,7 +3,7 @@ url: http://localhost:8080/api/admin/categories/:categoryId
 method: PUT
 pathVariables:
   - key: categoryId
-    value: "1"
+    value: "2"
     description: ""
 body:
   type: json
