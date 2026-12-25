@@ -1,6 +1,8 @@
 package com.ecommerce.project.controller;
 
 import com.ecommerce.project.model.Category;
+import com.ecommerce.project.payload.CategoryDTO;
+import com.ecommerce.project.payload.CategoryResponse;
 import com.ecommerce.project.service.CategoryService;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -26,22 +28,25 @@ public class CategoryController {
       @GetMapping("/public/categories")   //request mapping already set a url pattern that it starts wiht /api
 //    @RequestMapping(value =" /public/categories", method = RequestMethod.GET) // another way of @Getmapping
 
-    public ResponseEntity<List<Category>> getAllCategories(){
-        List<Category> categories = categoryService.getAllCategories();
-        return new ResponseEntity<>(categories , HttpStatus.OK);
+    public ResponseEntity<CategoryResponse> getAllCategories(
+            @RequestParam(name="pageNumber") Integer pageNumber,
+            @RequestParam(name="pageSize") Integer pageSize
+      ){
+          CategoryResponse categoryResponse = categoryService.getAllCategories(pageNumber , pageSize);
+        return new ResponseEntity<>(categoryResponse , HttpStatus.OK);
     }
 
     @PostMapping("/admin/categories")
-    public ResponseEntity<String> createCategory(@Valid @RequestBody Category category){//before calling createcategory , jackson converts json to object from request body
-         categoryService.createcategory(category);
-         return new ResponseEntity<>("Category created successfully" , HttpStatus.CREATED);
+    public ResponseEntity<CategoryDTO> createCategory(@Valid @RequestBody CategoryDTO categoryDTO){//before calling createcategory , jackson converts json to object from request body
+         CategoryDTO savedCategoryDTO = categoryService.createcategory(categoryDTO);
+         return new ResponseEntity<>(savedCategoryDTO , HttpStatus.CREATED);
     }
 
     @DeleteMapping("/admin/categories/{categoryId}")
-    public ResponseEntity<String> deleteCategory(@PathVariable Long categoryId){
+    public ResponseEntity<CategoryDTO> deleteCategory(@PathVariable Long categoryId){
 //        try{
-            String status = categoryService.deleteCategory(categoryId);
-            return new ResponseEntity<>(status , HttpStatus.OK);
+        CategoryDTO deletedCategoryDTO = categoryService.deleteCategory(categoryId);
+            return new ResponseEntity<>(deletedCategoryDTO , HttpStatus.OK);
 //            return ResponseEntity.ok(status);
 //            return ResponseEntity.status(HttpStatus.OK).body(status);       //these all are same
 
@@ -54,10 +59,10 @@ public class CategoryController {
 
 
     @PutMapping("/admin/categories/{categoryId}")
-    public ResponseEntity<String> updateCategory(@Valid @RequestBody Category category , @PathVariable Long categoryId){
+    public ResponseEntity<CategoryDTO> updateCategory(@Valid @RequestBody CategoryDTO categoryDTO , @PathVariable Long categoryId){
 //        try{
-            Category updatedCategory = categoryService.updateCategory(category , categoryId);
-            return new ResponseEntity<>("updated Category with categoryId: " + categoryId , HttpStatus.OK);
+        CategoryDTO updatedCategoryDTO = categoryService.updateCategory(categoryDTO , categoryId);
+            return new ResponseEntity<>(updatedCategoryDTO, HttpStatus.OK);
 //        }
 //        catch(ResponseStatusException e){
 //            return new ResponseEntity<>(e.getReason() , e.getStatusCode());

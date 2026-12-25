@@ -3,13 +3,13 @@ url: http://localhost:8080/api/admin/categories/:categoryId
 method: PUT
 pathVariables:
   - key: categoryId
-    value: "2"
+    value: "1"
     description: ""
 body:
   type: json
   content: "{\r
 
-    \    \"categoryName\":\"wedding is updated\"\r
+    \    \"categoryName\":\"  \"\r
 
     }\r\n"
 order: 2674
