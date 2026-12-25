@@ -1,5 +1,5 @@
 $kind: http-request
-url: http://localhost:8080/api/public/categories?pageNumber=7&pageSize=4
+url: http://localhost:8080/api/public/categories?pageNumber=7&pageSize=4&sortBy=categoryName&sortOrder=asc
 method: GET
 queryParams:
   - key: pageNumber
@@ -8,6 +8,14 @@ queryParams:
     description: ""
   - key: pageSize
     value: "4"
+    disabled: false
+    description: ""
+  - key: sortBy
+    value: categoryName
+    disabled: false
+    description: ""
+  - key: sortOrder
+    value: asc
     disabled: false
     description: ""
 order: 1000
