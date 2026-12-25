@@ -1,4 +1,13 @@
 $kind: http-request
-url: http://localhost:8080/api/public/categories
+url: http://localhost:8080/api/public/categories?pageNumber=7&pageSize=4
 method: GET
+queryParams:
+  - key: pageNumber
+    value: "7"
+    disabled: false
+    description: ""
+  - key: pageSize
+    value: "4"
+    disabled: false
+    description: ""
 order: 1000

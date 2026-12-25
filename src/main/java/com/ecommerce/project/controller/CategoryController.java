@@ -29,8 +29,8 @@ public class CategoryController {
 //    @RequestMapping(value =" /public/categories", method = RequestMethod.GET) // another way of @Getmapping
 
     public ResponseEntity<CategoryResponse> getAllCategories(
-            @RequestParam(name="pageNumber") Integer pageNumber,
-            @RequestParam(name="pageSize") Integer pageSize
+              @RequestParam(name="pageNumber") Integer pageNumber,
+              @RequestParam(name="pageSize") Integer pageSize
       ){
           CategoryResponse categoryResponse = categoryService.getAllCategories(pageNumber , pageSize);
         return new ResponseEntity<>(categoryResponse , HttpStatus.OK);
